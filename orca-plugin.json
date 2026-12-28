@@ -1,0 +1,116 @@
+{
+  "manifestVersion": 2,
+  "id": "inline-theme",
+  "name": "Linear Themes",
+  "version": "0.1.0",
+  "description": "Unofficial light and dark themes inspired by Linear, with matching terminal palettes. Not affiliated with or endorsed by Linear.",
+  "repository": "https://github.com/nivaldomcj/orca-linear-theme",
+  "license": "MIT",
+  "screenshots": [
+    {
+      "path": "screenshots/dark.png",
+      "alt": "Linear Dark highlighting a TypeScript interface and class in Orca.",
+      "caption": "Linear Dark"
+    },
+    {
+      "path": "screenshots/light.png",
+      "alt": "Linear Light highlighting a TypeScript interface and class in Orca.",
+      "caption": "Linear Light"
+    },
+    {
+      "path": "screenshots/magic-blue.png",
+      "alt": "Linear Magic Blue highlighting a TypeScript interface and class in Orca.",
+      "caption": "Linear Magic Blue"
+    },
+    {
+      "path": "screenshots/classic-dark.png",
+      "alt": "Linear Classic Dark highlighting a TypeScript interface and class in Orca.",
+      "caption": "Linear Classic Dark"
+    },
+    {
+      "path": "screenshots/midnight.png",
+      "alt": "Linear Midnight highlighting a TypeScript interface and class in Orca.",
+      "caption": "Linear Midnight"
+    },
+    {
+      "path": "screenshots/terminal-dark.png",
+      "alt": "All 16 ANSI colors of the Linear Dark palette in Orca’s terminal.",
+      "caption": "Linear Dark terminal palette"
+    }
+  ],
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "inline-light",
+        "title": "Linear Light",
+        "path": "themes/light.json"
+      },
+      {
+        "id": "inline-pure-light",
+        "title": "Linear Pure Light",
+        "path": "themes/pure-light.json"
+      },
+      {
+        "id": "inline-colorblind-light",
+        "title": "Linear Colorblind Light",
+        "path": "themes/colorblind-light.json"
+      },
+      {
+        "id": "inline-dark",
+        "title": "Linear Dark",
+        "path": "themes/dark.json"
+      },
+      {
+        "id": "inline-magic-blue",
+        "title": "Linear Magic Blue",
+        "path": "themes/magic-blue.json"
+      },
+      {
+        "id": "inline-classic-dark",
+        "title": "Linear Classic Dark",
+        "path": "themes/classic-dark.json"
+      },
+      {
+        "id": "inline-midnight",
+        "title": "Linear Midnight",
+        "path": "themes/midnight.json"
+      },
+      {
+        "id": "inline-colorblind-dark",
+        "title": "Linear Colorblind Dark",
+        "path": "themes/colorblind-dark.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "inline-light-terminal",
+        "title": "Linear Light",
+        "path": "themes/light-terminal.json"
+      },
+      {
+        "id": "inline-pure-light-terminal",
+        "title": "Linear Pure Light",
+        "path": "themes/pure-light-terminal.json"
+      },
+      {
+        "id": "inline-dark-terminal",
+        "title": "Linear Dark",
+        "path": "themes/dark-terminal.json"
+      },
+      {
+        "id": "inline-magic-blue-terminal",
+        "title": "Linear Magic Blue",
+        "path": "themes/magic-blue-terminal.json"
+      },
+      {
+        "id": "inline-classic-dark-terminal",
+        "title": "Linear Classic Dark",
+        "path": "themes/classic-dark-terminal.json"
+      }
+    ]
+  }
+}
