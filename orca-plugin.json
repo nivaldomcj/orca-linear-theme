@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "inline-theme",
   "name": "Linear Themes",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Unofficial light and dark themes inspired by Linear, with matching terminal palettes. Not affiliated with or endorsed by Linear.",
   "repository": "https://github.com/nivaldomcj/orca-linear-theme",
   "license": "MIT",
