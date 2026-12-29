@@ -66,6 +66,22 @@ for (const { title, file, terminal } of variants) {
     }
   })
 
+  test(`${title} keeps every syntax color readable in diffs`, () => {
+    const { tokens: t, tokenColors } = files[`themes/${file}.json`]
+    const hex = rgb => '#' + rgb.map(c => Math.round(c).toString(16).padStart(2, '0')).join('')
+    for (const kind of ['added', 'removed']) {
+      // Orca paints changed text over the changed line, so new lines get both tints.
+      const line = hex(over(t[`--diff-${kind}-background`], rgba(t['--editor-surface'])))
+      const changed = hex(over(t[`--diff-${kind}-emphasis`], rgba(line)))
+      for (const surface of [line, changed]) {
+        assertContrast(`text on ${kind}`, t['--foreground'], surface, 4.5)
+        for (const { scope, settings } of tokenColors) {
+          if (settings.foreground) assertContrast(`${scope[0]} on ${kind}`, settings.foreground, surface, 3)
+        }
+      }
+    }
+  })
+
   if (terminal) test(`${title} terminal text is readable`, () => {
     const { terminal: c } = files[`themes/${file}-terminal.json`]
     assertContrast('text', c.foreground, c.background, 4.5)

@@ -40,17 +40,19 @@
     "--chat-code-block": "#161617",
     "--chat-selection": "#5F69D266",
     "--chat-selection-foreground": "#FFFFFF",
-    "--git-decoration-added": "#007DEF",
-    "--git-decoration-untracked": "#007DEF",
+    "--git-decoration-added": "#3D9DF5",
+    "--git-decoration-untracked": "#3D9DF5",
     "--git-decoration-modified": "#CA9CFC",
     "--git-decoration-deleted": "#F0BF00",
     "--git-decoration-renamed": "#F79CE0",
     "--git-decoration-copied": "#83DCDC",
     "--git-decoration-ignored": "#6B6F76",
-    "--diff-added": "#007DEF",
+    "--diff-added": "#3D9DF5",
     "--diff-removed": "#F0BF00",
-    "--diff-added-background": "#007DEF40",
-    "--diff-removed-background": "#F0BF0026",
+    "--diff-added-background": "#007DEF33",
+    "--diff-added-emphasis": "#007DEF26",
+    "--diff-removed-background": "#F0BF001F",
+    "--diff-removed-emphasis": "#F0BF001F",
     "--chart-1": "#5E6AD2",
     "--chart-2": "#83DCDC",
     "--chart-3": "#CA9CFC",
@@ -216,7 +218,7 @@
         "punctuation.definition.inserted"
       ],
       "settings": {
-        "foreground": "#007DEF"
+        "foreground": "#3D9DF5"
       }
     },
     {

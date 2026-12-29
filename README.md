@@ -47,7 +47,8 @@ To remove the themes, switch back to your previous ones and run `orca plugin dev
 
 ## Differences from Linear
 
-- Orca drops low-contrast colors, so ignored files (all themes) and Midnight's comments are slightly stronger than Linear's.
+- Orca drops low-contrast colors, so ignored files are slightly stronger than Linear's.
+- Midnight's comments are brighter and the light themes' type names are darker than Linear's, so they stay readable on added and removed lines.
 - Linear's links use the text color with an underline. Here they are blue or indigo, so they stand out in Orca.
 - Linear has no terminal. The ANSI palettes are assembled from its interface and syntax colors.
 - Linear and Orca split code into tokens differently, so some words may be colored differently.

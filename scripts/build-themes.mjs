@@ -53,11 +53,11 @@ const accents = {
 const colorblind = {
   light: {
     green: '#006CDB', red: '#8C6F00', modified: '#8E54CB', renamed: '#C92DA3',
-    addedBackground: '#47CFFF80', removedBackground: '#FFEB3B80'
+    added: ['#47CFFF', 0.25, 0.25], removed: ['#FFEB3B', 0.4, 0.4]
   },
   dark: {
-    green: '#007DEF', red: '#F0BF00', modified: '#CA9CFC', renamed: '#F79CE0',
-    addedBackground: '#007DEF40', removedBackground: '#F0BF0026'
+    green: '#3D9DF5', red: '#F0BF00', modified: '#CA9CFC', renamed: '#F79CE0',
+    added: ['#007DEF', 0.2, 0.15], removed: ['#F0BF00', 0.12, 0.12]
   }
 }
 
@@ -65,7 +65,8 @@ const syntax = {
   light: {
     comment: '#5E5E60', keyword: '#C92DA3', control: '#8E54CB', operator: '#303032', variable: '#516DDE',
     constant: '#516DDE', property: '#C56000', string: '#2F2F31', number: '#057F7F', function: '#057F7F',
-    type: '#1196D0', primitive: '#1196D0', punctuation: '#303032'
+    type: '#0C7FB2', primitive: '#0C7FB2', // Linear's #1196D0 is too light in diffs
+    punctuation: '#303032'
   },
   dark: {
     comment: '#9C9DA0', keyword: '#F79CE0', control: '#CA9CFC', operator: '#E5E6E9', variable: '#8FA6FF',
@@ -83,7 +84,7 @@ const syntax = {
     type: '#75D3FC', primitive: '#75D3FC', punctuation: '#E7E9EE'
   },
   midnight: {
-    comment: '#626366', // Linear's #585A5C is below Orca's 3:1 minimum
+    comment: '#808184', // Linear's #585A5C is hard to read, above all in diffs
     keyword: '#7F82E7', control: '#7F82E7', operator: '#7F82E7', variable: '#E2E4E7',
     constant: '#7F82E7', property: '#E2E4E7', string: '#88BCF8', number: '#88BCF8', function: '#8C97E3',
     type: '#E5E6E9', primitive: '#B8C1FF', punctuation: '#E5E6E9'
@@ -101,6 +102,12 @@ export const variants = [
   { id: 'inline-midnight', title: 'Linear Midnight', file: 'midnight', surface: 'dark', syntax: 'midnight' },
   { id: 'inline-colorblind-dark', title: 'Linear Colorblind Dark', file: 'colorblind-dark', surface: 'dark', syntax: 'dark', colorblind: true }
 ]
+
+// Tints of changed lines and of changed text, which Orca paints on top of the line tint.
+// Orca's defaults are stronger and make comments and types hard to read.
+const diffTint = { light: 0.08, dark: 0.12 }
+
+const alpha = (hex, opacity) => hex + Math.round(opacity * 255).toString(16).padStart(2, '0').toUpperCase()
 
 function blend(top, bottom) {
   const bytes = hex => hex.slice(1).match(/../g).map(byte => parseInt(byte, 16))
@@ -141,6 +148,9 @@ function appTheme(variant) {
   const s = surfaces[variant.surface]
   const a = { ...accents[s.base], ...(variant.colorblind ? colorblind[s.base] : {}) }
   const c = syntax[variant.syntax]
+  const tint = diffTint[s.base]
+  const [added, addedLine, addedText] = a.added ?? [a.green, tint, tint]
+  const [removed, removedLine, removedText] = a.removed ?? [a.red, tint, tint]
   const tokens = {
     '--background': s.canvas, '--foreground': s.text, '--editor-surface': s.canvas, '--editor-selection': a.selection,
     '--card': s.card, '--popover': s.popover, '--popover-foreground': s.text,
@@ -160,7 +170,8 @@ function appTheme(variant) {
     '--git-decoration-deleted': a.red, '--git-decoration-renamed': a.renamed, '--git-decoration-copied': a.copied,
     '--git-decoration-ignored': a.ignored,
     '--diff-added': a.green, '--diff-removed': a.red,
-    ...(variant.colorblind && { '--diff-added-background': a.addedBackground, '--diff-removed-background': a.removedBackground }),
+    '--diff-added-background': alpha(added, addedLine), '--diff-added-emphasis': alpha(added, addedText),
+    '--diff-removed-background': alpha(removed, removedLine), '--diff-removed-emphasis': alpha(removed, removedText),
     '--chart-1': '#5E6AD2', '--chart-2': a.copied, '--chart-3': a.modified, '--chart-4': c.control, '--chart-5': a.red
   }
   return { schemaVersion: 1, base: s.base, tokens, tokenColors: tokenColors({ ...c, added: a.green, removed: a.red }) }

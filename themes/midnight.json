@@ -49,6 +49,10 @@
     "--git-decoration-ignored": "#6B6F76",
     "--diff-added": "#41BA56",
     "--diff-removed": "#FF6363",
+    "--diff-added-background": "#41BA561F",
+    "--diff-added-emphasis": "#41BA561F",
+    "--diff-removed-background": "#FF63631F",
+    "--diff-removed-emphasis": "#FF63631F",
     "--chart-1": "#5E6AD2",
     "--chart-2": "#83DCDC",
     "--chart-3": "#F0BF00",
@@ -188,7 +192,7 @@
         "markup.quote"
       ],
       "settings": {
-        "foreground": "#626366"
+        "foreground": "#808184"
       }
     },
     {

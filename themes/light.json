@@ -49,6 +49,10 @@
     "--git-decoration-ignored": "#808183",
     "--diff-added": "#007818",
     "--diff-removed": "#C31930",
+    "--diff-added-background": "#00781814",
+    "--diff-added-emphasis": "#00781814",
+    "--diff-removed-background": "#C3193014",
+    "--diff-removed-emphasis": "#C3193014",
     "--chart-1": "#5E6AD2",
     "--chart-2": "#057F7F",
     "--chart-3": "#C56000",
@@ -156,7 +160,7 @@
         "support.type"
       ],
       "settings": {
-        "foreground": "#1196D0"
+        "foreground": "#0C7FB2"
       }
     },
     {
@@ -167,7 +171,7 @@
         "keyword.type"
       ],
       "settings": {
-        "foreground": "#1196D0"
+        "foreground": "#0C7FB2"
       }
     },
     {
@@ -205,7 +209,7 @@
         "markup.underline.link"
       ],
       "settings": {
-        "foreground": "#1196D0"
+        "foreground": "#0C7FB2"
       }
     },
     {
